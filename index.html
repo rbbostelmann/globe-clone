@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Globle Challenge Clone</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <h1>🌍 Globle Challenge Clone</h1>
+        <p>Pick a country and send a challenge link to a friend.</p>
+      </header>
+
+      <section class="card globe-card">
+        <h2>3D Globe</h2>
+        <p class="helper">Drag to rotate. Scroll to zoom. Guesses are pinned on the globe.</p>
+        <div id="globe" aria-label="3D globe"></div>
+      </section>
+
+      <section id="setup" class="card">
+        <h2>Create a Challenge</h2>
+        <label for="country-picker">Choose your secret country</label>
+        <input id="country-picker" list="countries" placeholder="Start typing a country..." autocomplete="off" />
+        <datalist id="countries"></datalist>
+        <button id="create-link">Create challenge link</button>
+        <div id="challenge-link" class="hidden"></div>
+      </section>
+
+      <section id="game" class="card hidden">
+        <h2>Guess the Secret Country</h2>
+        <label for="guess-picker">Your guess</label>
+        <input id="guess-picker" list="countries" placeholder="Type a country name" autocomplete="off" />
+        <button id="submit-guess">Submit guess</button>
+        <p id="status"></p>
+
+        <table id="guess-table" class="hidden">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Country</th>
+              <th>Distance</th>
+              <th>Direction</th>
+              <th>Heat</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
